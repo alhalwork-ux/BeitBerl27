@@ -1,75 +1,80 @@
-import java.util.Scanner;
-
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        /*
-        System.out.printf("Hello and welcome!"); // остается на линии, до /n
+        Store store = new Store("My Store", 3);
 
-        Scanner scanner = new Scanner(System.in);
-        int d = scanner.nextInt(); // Scanf
-        String s = scanner.nextLine();
-        scanner.nextLine();
+        Product notebook = new Product("Notebook", 12.5, 3);
+        Product pen = new Product("Pen", 4.0, 2);
+        Product bottle = new Product("Bottle", 30.0, 0);
 
-        int n = 52;
-        int m = 5;
-        System.out.println("n: "+n);    // спускается автоматически
-        System.out.print("m: "+m+"\n");      // остается
-        System.out.println("Delaem \"girshaim\"");*/
+        System.out.println("Adding products:");
+        if(store.addProduct(notebook))
+            System.out.println("Notebook added successfully");
+        else
+            System.out.println("Failed to add Notebook");
 
-        //1
-        BankAccount a1 = new BankAccount("Bob",1000000000);
-        BankAccount a2 = new BankAccount("KIr Al", 999999999);
+        if(store.addProduct(pen))
+            System.out.println("Pen added successfully");
+        else
+            System.out.println("Failed to add Pen");
 
-        //2
-        System.out.println("a1 id: " + a1.getAccountId());
-        System.out.println("a2 id: " + a2.getAccountId());
+        if(store.addProduct(bottle))
+            System.out.println("Bottle added successfully");
+        else
+            System.out.println("Failed to add Bottle");
 
-        //3
-        boolean result = a1.deposit(500);
-        System.out.println("Deposit 500 to a1: " + result + ", balance: " + a1.getBalance());
+        Product extra = new Product("Ruler", 7.0, 5);
+        if(store.addProduct(extra))
+            System.out.println("Ruler added successfully");
+        else
+            System.out.println("Failed to add Ruler (store is full)");
 
-        //4
-        result = a2.withdraw(200);
-        System.out.println("Withdraw 200 from a2: " + result + ", balance: " + a2.getBalance());
+        System.out.println();
+        System.out.println("Selling products:");
+        if(store.sellProduct(notebook.getId(), 2))
+            System.out.println("Sold 2 Notebooks successfully");
+        else
+            System.out.println("Failed to sell 2 Notebooks");
 
-        //5
-        result = a1.transferTo(a2, 300);
-        System.out.println("Transfer 300 from a1 to a2: " + result);
-        System.out.println("a1 balance: " + a1.getBalance());
-        System.out.println("a2 balance: " + a2.getBalance());
+        if(store.sellProduct(pen.getId(), 3))
+            System.out.println("Sold 3 Pens successfully");
+        else
+            System.out.println("Failed to sell 3 Pens (not enough stock)");
 
-        //6
-        double before = a2.getBalance();
-        result = a2.withdraw(2000000000);
-        System.out.println("Withdraw 2000000000 from a2: " + result);
-        System.out.println("Balance unchanged: " + (before == a2.getBalance()));
+        if(store.sellProduct(pen.getId(), 2))
+            System.out.println("Sold 2 Pens successfully");
+        else
+            System.out.println("Failed to sell 2 Pens");
 
-        //7
-        System.out.println(a1.getAccountInfo());
-        System.out.println(a2.getAccountInfo());
+        System.out.println();
+        System.out.println("Changing price:");
+        System.out.println("Pen price before: " + pen.getPrice());
+        if(pen.setPrice(-5))
+            System.out.println("Price changed successfully");
+        else
+            System.out.println("Failed to change price (invalid price)");
+        System.out.println("Pen price after: " + pen.getPrice());
 
-        //8
-        System.out.println("Total accounts: " + BankAccount.getTotalAccounts());
+        System.out.println();
+        System.out.println("Stock left:");
+        System.out.println("Notebook: " + notebook.getStock());
+        System.out.println("Pen: " + pen.getStock());
 
-        //9
-        int expectedId = BankAccount.getNextAccountId();
-        System.out.println("Next account id: " + expectedId);
-        BankAccount a3 = new BankAccount("Noam");
-        System.out.println("a3 id: " + a3.getAccountId());
-        System.out.println("Ids match: " + (expectedId == a3.getAccountId()));
+        System.out.println();
+        System.out.println("Available products:");
+        store.printAvailableProducts();
 
-        //10
-        result = a1.deposit(-50);
-        System.out.println("Deposit -50: " + result + ", balance: " + a1.getBalance());
-        result = a1.transferTo(a1, 100);
-        System.out.println("Transfer to itself: " + result + ", balance: " + a1.getBalance());
+        System.out.println();
+        System.out.println("Sales report:");
+        store.printSalesReport();
+        System.out.println("Total units sold: " + store.getTotalUnitsSold());
 
-        //11
-        Bank b = new Bank("BankORLI",14);
-        b.setAccounts(a1,a2);
-        System.out.println(b.getBankInfo());
-        System.out.println("Total balance: " + b.getTotalBalance());
+        System.out.println();
+        System.out.println("Product ids:");
+        System.out.println("Notebook: " + notebook.getId());
+        System.out.println("Pen: " + pen.getId());
+        System.out.println("Bottle: " + bottle.getId());
+        System.out.println("Ruler: " + extra.getId());
+        System.out.println("Next id: " + Product.getNextId());
     }
+
 }
