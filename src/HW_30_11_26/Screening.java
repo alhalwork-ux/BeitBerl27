@@ -27,4 +27,36 @@ public class Screening {
     public String getStartTime() {
         return startTime;
     }
+
+    public boolean reserveSeat(int number) {
+        if (number < 1 || number > seats.length)
+            return false;
+        return seats[number - 1].reserve();
+    }
+
+    public boolean cancelReservation(int number) {
+        if (number < 1 || number > seats.length)
+            return false;
+        return seats[number - 1].cancelReservation();
+    }
+
+    public int getAvailableSeats() {
+        int count = 0;
+        for (int i = 0; i < seats.length; i++) {
+            if (!seats[i].isReserved())
+                count++;
+        }
+        return count;
+    }
+
+    public boolean isFull() {
+        return getAvailableSeats() == 0;
+    }
+
+    public void printSeats() {
+        for (int i = 0; i < seats.length; i++) {
+            System.out.println("Seat " + seats[i].getNumber() + ": "
+                    + (seats[i].isReserved() ? "reserved" : "available"));
+        }
+    }
 }
