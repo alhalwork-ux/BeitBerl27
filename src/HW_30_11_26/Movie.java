@@ -1,7 +1,5 @@
 package HW_30_11_26;
 
-
-
 public class Movie {
     public enum Genre{
         UNKNOWN, COMEDY, DRAMA, TERROR

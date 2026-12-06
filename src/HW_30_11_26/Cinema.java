@@ -1,5 +1,5 @@
 package HW_30_11_26;
-import HW_30_11_26.Movie;
+import HW_30_11_26.Movie.Genre;
 
 public class Cinema {
     private String name;
@@ -44,5 +44,16 @@ public class Cinema {
             sum += movies[i].getDuration();
 
         return sum / count_index ;
+    }
+
+    public void printMovies(){
+        for(int i = 0; i < movies.length; i++)
+            System.out.println(this.movies[i].getTitle());
+    }
+
+    public void printMovies(Genre genre){
+        for(int i = 0; i < movies.length; i++)
+            if(movies[i].getGenre() == genre)
+                System.out.println(this.movies[i].getTitle());
     }
 }
