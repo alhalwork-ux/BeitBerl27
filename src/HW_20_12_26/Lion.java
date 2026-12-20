@@ -7,6 +7,6 @@ public class Lion extends Animal{
 
     @Override
     public int dailyFoodGrams() {
-        return getWeight() * 50;
+        return getWeightKg() * 50;
     }
 }
