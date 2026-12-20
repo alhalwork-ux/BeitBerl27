@@ -8,6 +8,7 @@ public abstract class Bird extends Animal {
         this.wingspanCm = wingspanCm;
     }
 
+    @Override
     public int dailyFoodGrams(){
         return getWeight() * 100;
     }
